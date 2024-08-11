@@ -23,13 +23,24 @@ Tools, just like rest of the "Bool Tool" support two workflows:
 Boolean solver can also be chosen in tool properties (and doesn't follow add-on preference with the same name, because when working with workspace tools solver can be different for each cut). Note that changing solver will only change solver for future cuts. For existing modifiers you will have to change property directly in the modifier.
 
 ---
-### Depth
+### Selection
+Carver tool has complex and interesting selection logic which can support multiple different workflows:
+- By default, tools work only on selected objects (and cutters are parented to active). Even if unselected objects are overlapping with the shape they won't get cut.
+- If there are no selected objects tool will cut every object that will overlap with its shape's (red overlay) bounding box, and select them afterwards, so that next cut will only be added to them.
+- If user has multiple objects selected only those which overlap with the shape's bounding box will get boolean modifiers. That means user doesn't have to worry about selecting the correct objects: you cut what you see! That saves performance too, because objects that wouldn't get affected by the cutter anyway don't have unnecessary modifiers added.
+- For `Polyline` tool, the bounding box of the shape isn't visible, so for unconventional shapes, it is possible that some of the objects that don't directly overlap with the shape, but are in proximity will receive modifiers (more precise calculations to avoid this would harm the performance, so isn't pursued).
+- If you have objects selected, but draw a shape that doesn't overlap with any of them operator will fail silently and none of the objects will receive a modifier.
 
-The second tool property is Depth, which controls how deep the cut will be, or in other words how much the cutter plane will be extruded.
-- **View** depth, in simplest terms, means that the object will be cut all the way through. It is the simplest one, and the best fit for concepting work, when the overall shape and silhouette are being carved.
-- **Cursor** depth means that the cutter will be extruded to the 3D cursors location. This allows users to manually define how deep the cut will be by placing a 3D cursor (for example, in the default scene cube will be cut through the middle point, because the 3D point is placed in the middle of the default cube).
 
 ---
 ### Alignment / Orientation
 
 _Currently, cutters can only be drawn in screen space and can not be aligned to mesh surfaces, but the latter is one of the future goals of the add-on (contributions welcomed!). Many of the default settings are chosen because they best fit view-aligned drawings, and can be changed in the future._
+
+
+---
+### Depth
+
+The second tool property is Depth, which controls how deep the cut will be, or in other words how much the cutter plane will be extruded.
+- **View** depth, in simplest terms, means that the object will be cut all the way through. It is the simplest one, and the best fit for concepting work, when the overall shape and silhouette are being carved.
+- **Cursor** depth means that the cutter will be extruded to the 3D cursors location. This allows users to manually define how deep the cut will be by placing a 3D cursor (for example, in the default scene cube will be cut through the middle point, because the 3D point is placed in the middle of the default cube).
