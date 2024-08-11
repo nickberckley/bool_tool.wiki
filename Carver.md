@@ -10,6 +10,10 @@ The design of Carver tools aims to mimic Blenders various built-in gesture and m
 
 Carver tools work on meshes in object and edit modes. With one of the tools selected user can click-drag `LMB` to start creating the shape (which will be created on release), or, alternatively, click and finalize the shape with a second click. In addition, holding `Ctrl` will start the operator with inverted snapping mode, holding `Shift` will start creating a perfect square/circle, and holding `Alt` will start creating shape from the center origin point. Operators can also be accessed in menus or called from `F3` search for one time use.
 
+The workflow is different for the `Polyline` tool, which can only start by clicking (and doesn't support `Shift` and `Alt` modifier keys), after which every click of the mouse is registered as a new point, which will later be converted into mesh vertices. To finalize the shape after drawing all the points and execute the operator user has to press `Enter` (which also works for other tools).
+
+<br>
+
 Tools, just like rest of the "Bool Tool" support two workflows:
 - **Destructive**
 <br>In destructive workflow boolean modifiers are applied on objects upon their creation, and don't leave a mark (similar to auto-boolean operators). While it's easy to understand and work with, destructive boolean workflow has some important caveats. Applying modifiers and creating n-gons can drastically affect meshes and their results heavily depend on modifier stack and apply order, both of which can be controlled by tool settings and add-on preferences.
