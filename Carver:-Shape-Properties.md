@@ -23,7 +23,8 @@ This property only exists for the `Circle` tool and defines how many vertices wi
 ## Rotation
 As expected, it rotates the shape. While rotation can be changed during the operation by holding down the `R` key, it is recommended to pre-define exact rotation values and start drawing already rotated shapes, as they are much easier to control.
 ```
-NOTE: There are multiple known issues and limitations with the current implementation of rotation. They're not easy to control during modal and don't play well with other features. Improvements, as well as rotation snapping are planned.
+NOTE: There are multiple known issues and limitations with the current implementation of rotation.
+They're not easy to control during modal and don't play well with other features. Improvements, as well as rotation snapping are planned.
 ```
 
 ---
@@ -43,3 +44,7 @@ Bevel radius also has clamping hard-coded to avoid overlapping vertices, that me
 This property exists only for the `Polyline` tool and is currently the only shape property that tool has.
 - Enabled by default, **Closed Polygon** means that the polygon created by mouse-clicks is drawn filled and always closed at the current mouse position, because when executed last mouse position is converted into the last vertice, which is connected to the first one. 
 - By disabling that user creates **Open Polygon**, in which current mouse position is ignored and only vertices which were created by clicks are taken into account. In this mode last drawn point will always connect to the first one no matter where the mouse is.
+```
+NOTE: There is currently a bug in closed polygon drawing: points are not subtracted from the shape when the mouse is moved inside an existing shape.
+That doesn't mean that shape is invalid, or will not be created correctly. As long as lines are not intersecting cutter will be created.
+```
