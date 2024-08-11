@@ -1,8 +1,9 @@
 ### Carver
 - [**Introduction**](https://github.com/nickberckley/bool_tool/wiki/Carver)
 - - [_Workflow_](https://github.com/nickberckley/bool_tool/wiki/Carver#workflow)
-- - [_Depth_](https://github.com/nickberckley/bool_tool/wiki/Carver#depth)
+- - [_Selection_](https://github.com/nickberckley/bool_tool/wiki/Carver#selection)
 - - [_Alignment / Orientation_](https://github.com/nickberckley/bool_tool/wiki/Carver#alignment--orientation)
+- - [_Depth_](https://github.com/nickberckley/bool_tool/wiki/Carver#depth)
 
 ---
 - [**Shape Properties**](https://github.com/nickberckley/bool_tool/wiki/Carver:-Shape-Properties)
