@@ -18,3 +18,13 @@ NOTE: At the moment moving the mouse up always makes the gap between columns lar
 This feels like an inverted behavior, where the mouse is moving up and duplicates are moving down (or left-and-right for rows).
 It is planned to make this more natural in the future.
 ```
+
+---
+```
+# Experimental!
+There is one more bevel property hidden behind experimental flag (which can be enabled in preferences).
+Bevel profile controls whether beveling is happening inside the shape (**Concave**), or outside, rounding corners (**Convex**).
+It defaults to Convex, so what is hidden behind experimental is Concave profile.
+Reason for that is the bug in overlay drawing for Concave bevels.
+But besides that drawing bug, they work perfectly fine.
+```
