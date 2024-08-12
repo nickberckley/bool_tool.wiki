@@ -24,3 +24,9 @@
 - - [_Modifier Pinning_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties#modifier-pinning)
 - - [_Parenting_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties#parenting)
 - - [_Auto Smooth_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties#auto-smooth)
+
+---
+- [**Modal**](https://github.com/nickberckley/bool_tool/wiki/Carver:-Modal)
+- - [_Snapping_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Modal#snapping)
+- - [_Polyline_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Modal#polyline)
+- - [_Modifier Keys_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Modal#modifier-keys)
