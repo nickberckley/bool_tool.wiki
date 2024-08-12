@@ -18,3 +18,9 @@
 - - [_Rows & Columns_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Array#rows--columns)
 - - [_Direction_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Array#direction)
 - - [_Gap_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Array#gap)
+
+---
+- [**Cutter Properties**](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties)
+- - [_Modifier Pinning_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties#modifier-pinning)
+- - [_Parenting_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties#parenting)
+- - [_Auto Smooth_](https://github.com/nickberckley/bool_tool/wiki/Carver:-Cutter-Properties#auto-smooth)
