@@ -40,5 +40,22 @@ Boolean operators are essentially just combining multiple steps (that otherwise 
 > _[*] means that the step can be turned off in add-on preferences._
 
 #### Adjustment Phase
-When the operator is executed, solver options for new modifiers can be changed in the "adjust last operator" pop-up.
+When the operator is executed, solver options for all new boolean modifiers can be changed in the "adjust last operator" pop-up.
+
 ![image](https://github.com/user-attachments/assets/4253e1ba-0898-4136-8136-98413e427ba4)
+
+---
+
+# Auto Boolean Operators
+"Auto Boolean" operators work the same way "Brush Boolean" ones do, there is no difference in behavior for any of the modes, but these operators additionally apply the modifiers they create and finalize the cut. This makes auto operators destructive. Operator anatomy looks mostly the same, except that cutter objects are removed from the scene and purged, instead of turned into non-rendered wireframe objects.
+
+The behavior of the operators themselves changes drastically based on which modifiers are applied, which depends on the "Apply Order" user preference that offers three options:
+- `Apply All Modifiers`: The operator will apply all existing modifiers (and shape keys) to the object alongside boolean modifiers, essentially "flattening" the mesh.
+- `Apply Booleans & Everything Before`: The operator will look for the last boolean modifier in the stack, and apply it alongside every modifier before it, keeping modifiers that came after it intact.
+- `Only Apply Booleans`: The operator will only apply boolean modifiers it created, regardless of what comes before or after them in the modifier stack.
+
+> [!TIP]
+> The last two options by themselves aren't useful. Applying only boolean modifiers can give unexpected results if there are existing modifiers on the object (and therefore applied modifier isn't first), and applying everything before booleans acts exactly like `Apply All Modifiers`, because the last modifier was a boolean added by the operator itself. But both of them become very powerful when combined with "Pin Boolean Modifiers" user preference, which puts boolean modifiers first in the stack. That allows for workflows where destructive booleans are made essentially on the mesh level and don't interfere with the modifier stack.
+
+> [!WARNING]
+When applying only selected modifiers, if canvas object has shape keys the operator will cancel, because in Blender modifiers can't be applied to objects with shape keys.
