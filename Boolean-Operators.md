@@ -39,5 +39,5 @@ Boolean operators are essentially just combining multiple steps (that otherwise 
 > _[*] means that the step can be turned off in add-on preferences._
 
 #### Adjustment Phase
-When the operator is executed, user can additionally change the solver options for all added modifiers in the "adjust last operator" pop-up.
+When the operator is executed, user can additionally change the solver options for new modifiers in the "adjust last operator" pop-up.
 ![image](https://github.com/user-attachments/assets/4253e1ba-0898-4136-8136-98413e427ba4)
