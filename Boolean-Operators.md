@@ -1,0 +1,39 @@
+# Brush Boolean Operators
+"Brush Boolean" operators are a quick way of adding boolean modifiers to the object and configuring cutter objects that those modifiers use. It works with selection and treats active object as the _canvas_ (one that will receive modifiers), and other selected objects as _cutters_, therefore multiple cutters can be added with one operation.
+
+There are four brush boolean operators. Three for corresponding three modes of boolean modifier (you can read more about general behavior of those modes in [official documentation](https://docs.blender.org/manual/en/4.1/modeling/modifiers/generate/booleans.html)), and a fourth one that combines previous two. Each of the operators can be called from any of the add-on menus, or with listed shortcuts in object mode.
+1. <kbd>Ctrl</kbd> + <kbd>Numpad +</kbd> _Union_ for joining canvas with the entirety of the cutter (and welding geometries by removing interior faces).
+2. <kbd>Ctrl</kbd> + <kbd>Numpad -</kbd> _Difference_ for subtracting (cutting out) the part of the canvas that intersects with the cutter.
+3. <kbd>Ctrl</kbd> + <kbd>Numpad *</kbd> _Intersect_ for only keeping the geometry that overlaps with cutter object(s), and removing everything else.
+4. <kbd>Ctrl</kbd> + <kbd>Numpad /</kbd> _Slice_ for cutting out intersection with difference, but keeping the intersecting part as separate object.
+
+![boolean_operation_modes](https://github.com/user-attachments/assets/746f7f5a-9662-43ef-9992-33408802ea97)
+
+---
+
+## Anatomy of the Operator
+
+Boolean operators are essentially just combining multiple steps (that otherwise user would have to do manually) into one click. Besides adding a modifier and its object, the operator also makes changes to the cutter object so that it's excluded from renders, parented to canvas, and etc. Most importantly, it sets the viewport display of cutters to a bounding box (or wireframe, depending on user preference), so that the solid body of the object isn't visible, which makes it possible to preview cut on the canvas while repositioning a cutter. This is a full list of steps that the operator does when it's called:
+
+#### Filtering (invoking) phase:
+- Checks if there are enough _viable_ objects selected for the operator, cancels if not. 
+- Filters selected objects (potential cutters):
+- - Excludes objects of unsuitable types (cameras, lights, etc.)
+- - Excludes linked and library-overriden objects.
+- - If an object is a Curve or Text type that outputs the mesh (with bevel or extrude), converts it to mesh so that it's usable as a cutter.
+- - Excludes objects that are already cutting the canvas (to avoid duplicated modifiers).
+- - Excludes objects the canvas is cutting (to avoid dependency cycle).
+
+#### Execution phase:
+- Configures cutter objects visibility:
+- - Hides cutter objects from render.
+- - Changes viewport display type of cutters from `Solid` to `Bounds` (or `Wireframe`, depending on user preference).
+- - Excludes cutter objects from grease pencil line art.
+- - Turns off visibility of all rays for cutter objects, so that they don't appear in renders or render previews.
+- If the cutter doesn't already have a parent, the operator parents it to canvas. [*]
+- Links cutters to the boolean cutters collection, while keeping existing collections. [*]
+- Adds boolean modifier to the canvas, selects mode and cutter object, and chooses solver based on user preference.
+- Enables modifier visibility in edit mode. [*]
+- Moves modifier to the first place in the modifier stack. [*]
+- Marks canvas and cutters with custom properties, so that utility operators (like select, apply, remove) can recognize them.
+> _[*] means that the step can be turned off in add-on preferences._
