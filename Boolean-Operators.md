@@ -40,7 +40,7 @@ Boolean operators are essentially just combining multiple steps (that otherwise 
 > _[*] means that the step can be turned off in add-on preferences._
 
 #### Adjustment Phase
-When the operator is executed, solver options for all new boolean modifiers can be changed in the "adjust last operator" pop-up.
+When the operator is executed, solver options for new boolean modifiers can be changed in the "adjust last operator" pop-up.
 
 ![image](https://github.com/user-attachments/assets/4253e1ba-0898-4136-8136-98413e427ba4)
 
