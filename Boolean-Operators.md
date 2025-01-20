@@ -1,7 +1,7 @@
 # Brush Boolean Operators
 "Brush Boolean" operators are a quick way of adding boolean modifiers to the object and configuring cutter objects that those modifiers use. It works with selection and treats active object as the _canvas_ (one that will receive modifiers), and other selected objects as _cutters_, therefore multiple cutters can be added with one operation.
 
-There are four brush boolean operators. Three for corresponding three modes of boolean modifier (you can read more about the general behavior of those modes in [official documentation](https://docs.blender.org/manual/en/4.1/modeling/modifiers/generate/booleans.html)), and a fourth one that combines previous two. Each of the operators can be called from any of the add-on menus, or with listed shortcuts in object mode.
+There are four brush boolean operators. Three for corresponding three modes of boolean modifier (you can read more about the general behavior of those modes in [official documentation](https://docs.blender.org/manual/en/4.1/modeling/modifiers/generate/booleans.html)), and a fourth one that combines previous two. Each operator can be called from any of the add-on menus, or with listed shortcuts in object mode.
 1. <kbd>Ctrl</kbd> + <kbd>Numpad +</kbd> _Union_ for joining canvas with the cutter (and welding geometries by removing interior faces).
 2. <kbd>Ctrl</kbd> + <kbd>Numpad -</kbd> _Difference_ for subtracting (cutting out) the part of the canvas that intersects with the cutter.
 3. <kbd>Ctrl</kbd> + <kbd>Numpad *</kbd> _Intersect_ for only keeping the geometry that overlaps with cutter object(s), and removing everything else.
@@ -48,6 +48,12 @@ When the operator is executed, solver options for all new boolean modifiers can 
 
 # Auto Boolean Operators
 "Auto Boolean" operators work the same way "Brush Boolean" ones do, there is no difference in behavior for any of the modes, but these operators additionally apply the modifiers they create and finalize the cut. This makes auto operators destructive. Operator anatomy looks mostly the same, except that cutter objects are removed from the scene and purged, instead of turned into non-rendered wireframe objects.
+
+The operators can be called from any of the add-on menus, or with shortcuts (same as "Brush Boolean" shortcuts, except with <kbd>Shift</kbd> key):
+1. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Numpad +</kbd> Destructive _Union_
+2. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Numpad -</kbd> Destructive _Difference_
+3. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Numpad *</kbd> Destructive _Intersect_
+4. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Numpad /</kbd> Destructive _Slice_
 
 The behavior of the operators themselves changes drastically based on which modifiers are applied, which depends on the "Apply Order" user preference that offers three options:
 - `Apply All Modifiers`: The operator will apply all existing modifiers (and shape keys) to the object alongside boolean modifiers, essentially "flattening" the mesh.
