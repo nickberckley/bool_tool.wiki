@@ -33,6 +33,7 @@ Boolean operators are essentially just combining multiple steps (that otherwise 
 - If the cutter doesn't already have a parent, the operator parents it to canvas. [*]
 - Links cutters to the boolean cutters collection, while keeping existing collections. [*]
 - Adds boolean modifier to the canvas, selects mode and cutter object, and chooses solver based on user preference.
+- (In Slice Mode) Duplicates canvas object and adds boolean modifier set to `Difference` with the same cutter.
 - Enables modifier visibility in edit mode. [*]
 - Moves modifier to the first place in the modifier stack. [*]
 - Marks canvas and cutters with custom properties, so that utility operators (like select, apply, remove) can recognize them.
