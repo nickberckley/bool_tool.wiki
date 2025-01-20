@@ -1,11 +1,11 @@
 # Brush Boolean Operators
 "Brush Boolean" operators are a quick way of adding boolean modifiers to the object and configuring cutter objects that those modifiers use. It works with selection and treats active object as the _canvas_ (one that will receive modifiers), and other selected objects as _cutters_, therefore multiple cutters can be added with one operation.
 
-There are four brush boolean operators. Three for corresponding three modes of boolean modifier (you can read more about general behavior of those modes in [official documentation](https://docs.blender.org/manual/en/4.1/modeling/modifiers/generate/booleans.html)), and a fourth one that combines previous two. Each of the operators can be called from any of the add-on menus, or with listed shortcuts in object mode.
+There are four brush boolean operators. Three for corresponding three modes of boolean modifier (you can read more about the general behavior of those modes in [official documentation](https://docs.blender.org/manual/en/4.1/modeling/modifiers/generate/booleans.html)), and a fourth one that combines previous two. Each of the operators can be called from any of the add-on menus, or with listed shortcuts in object mode.
 1. <kbd>Ctrl</kbd> + <kbd>Numpad +</kbd> _Union_ for joining canvas with the cutter (and welding geometries by removing interior faces).
 2. <kbd>Ctrl</kbd> + <kbd>Numpad -</kbd> _Difference_ for subtracting (cutting out) the part of the canvas that intersects with the cutter.
 3. <kbd>Ctrl</kbd> + <kbd>Numpad *</kbd> _Intersect_ for only keeping the geometry that overlaps with cutter object(s), and removing everything else.
-4. <kbd>Ctrl</kbd> + <kbd>Numpad /</kbd> _Slice_ for cutting out intersection with difference, but keeping the intersecting part as separate object.
+4. <kbd>Ctrl</kbd> + <kbd>Numpad /</kbd> _Slice_ for cutting out intersection with difference, but keeping the intersecting part as a separate object.
 
 ![boolean_operation_modes](https://github.com/user-attachments/assets/746f7f5a-9662-43ef-9992-33408802ea97)
 
@@ -37,3 +37,7 @@ Boolean operators are essentially just combining multiple steps (that otherwise 
 - Moves modifier to the first place in the modifier stack. [*]
 - Marks canvas and cutters with custom properties, so that utility operators (like select, apply, remove) can recognize them.
 > _[*] means that the step can be turned off in add-on preferences._
+
+#### Adjustment Phase
+When the operator is executed, user can additionally change the solver options for all added modifiers in the "adjust last operator" pop-up.
+![image](https://github.com/user-attachments/assets/4253e1ba-0898-4136-8136-98413e427ba4)
