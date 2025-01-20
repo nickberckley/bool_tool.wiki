@@ -55,6 +55,7 @@ The operators can be called from any of the add-on menus, or with shortcuts (sam
 3. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Numpad *</kbd> Destructive _Intersect_
 4. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Numpad /</kbd> Destructive _Slice_
 
+## Apply Order
 The behavior of the operators themselves changes drastically based on which modifiers are applied, which depends on the "Apply Order" user preference that offers three options:
 - `Apply All Modifiers`: The operator will apply all existing modifiers (and shape keys) to the object alongside boolean modifiers, essentially "flattening" the mesh.
 - `Apply Booleans & Everything Before`: The operator will look for the last boolean modifier in the stack, and apply it alongside every modifier before it, keeping modifiers that came after it intact.
